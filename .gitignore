@@ -1,0 +1,26 @@
+# Large data / training artifacts (not for GitHub/GitLab share)
+datasets/
+quality_metrics/
+pointnet2_results/
+pointnet2_inputs/
+outputs/
+checkpoints/
+logs/
+imports/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.npz
+.DS_Store
+
+# Keep external code references local-only if huge; uncomment if needed:
+# external/
+
+# Temporary
+*.tmp
+*.swp
+.cache/
