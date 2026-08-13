@@ -1,0 +1,11 @@
+variant,line,method,status,car_3d_ap_r40_easy,car_3d_ap_r40_moderate,car_3d_ap_r40_hard,pedestrian_3d_ap_r40_easy,pedestrian_3d_ap_r40_moderate,pedestrian_3d_ap_r40_hard,cyclist_3d_ap_r40_easy,cyclist_3d_ap_r40_moderate,cyclist_3d_ap_r40_hard
+original_baseline,baseline,none,PASS,88.3907,79.2773,76.7371,54.0374,50.6533,46.2523,79.2441,64.6054,60.9897
+downsampled_x4_baseline,baseline,none,PASS,81.4003,64.5979,59.9701,27.1962,24.569,21.6725,25.8052,15.4577,14.4921
+original_x4_pdans,line_a,pdans,PASS,82.3485,64.3574,60.7386,49.6498,45.191,41.7179,71.0767,45.8953,43.1884
+original_x4_pu_gcn,line_a,pu_gcn,PASS,79.2767,58.8955,55.8433,46.941,44.147,40.5713,70.7195,44.3082,41.8581
+original_x4_pu_edgeformer,line_a,pu_edgeformer,PASS,66.2818,45.7342,42.5014,41.9623,36.8205,33.6485,55.6226,35.2235,33.5295
+original_x4_pu_net,line_a,pu_net,PASS,16.0524,10.7512,10.0669,22.1946,19.493,17.0939,20.8415,13.1928,12.8901
+downsampled_x4_pdans,line_b,pdans,PASS,69.6323,46.7512,42.5913,31.4231,28.1789,24.7519,28.1268,15.5186,14.895
+downsampled_x4_pu_gcn,line_b,pu_gcn,PASS,60.4242,39.0714,34.9701,27.7445,24.9302,21.5782,30.9741,16.8458,16.1926
+downsampled_x4_pu_edgeformer,line_b,pu_edgeformer,PASS,39.3797,24.7476,21.6641,17.4034,15.5896,13.6341,13.4867,7.0374,6.9251
+downsampled_x4_pu_net,line_b,pu_net,PASS,17.5338,11.7178,10.4361,14.0456,11.9174,10.5538,8.7358,5.0172,4.723

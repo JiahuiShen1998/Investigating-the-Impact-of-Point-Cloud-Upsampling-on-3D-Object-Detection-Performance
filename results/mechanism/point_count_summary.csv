@@ -1,0 +1,13 @@
+variant,line,method,track,frames,points_min,points_p05,points_median,points_mean,points_p95,points_max,ratio_to_line_input_median,ratio_to_line_input_mean,exact_4x_frames
+original_baseline,baseline_a,none,baseline,3769,78596,109134.8,119532.0,118708.325,125870.0,127452,1.0,1.0,0
+downsampled_x4_baseline,baseline_b,none,baseline,3769,19649,27283.4,29883.0,29676.702,31467.0,31863,1.0,1.0,0
+original_x4_pdans,line_a,pdans,exact4n_e1,3769,314384,436539.2,478128.0,474833.3,503480.0,509808,4.0,4.0,3769
+original_x4_pu_gcn,line_a,pu_gcn,exact4n_e1,3769,314384,436539.2,478128.0,474833.3,503480.0,509808,4.0,4.0,3769
+original_x4_pu_edgeformer,line_a,pu_edgeformer,exact4n_e1,3769,314384,436539.2,478128.0,474833.3,503480.0,509808,4.0,4.0,3769
+original_x4_pu_net,line_a,pu_net,exact4n_e1,3769,314384,436539.2,478128.0,474833.3,503480.0,509808,4.0,4.0,3769
+downsampled_x4_pdans,line_b,pdans,exact4n_e1,3769,78596,109133.6,119532.0,118706.809,125868.0,127452,4.0,4.0,3769
+downsampled_x4_pu_gcn,line_b,pu_gcn,exact4n_e1,3769,78596,109133.6,119532.0,118706.809,125868.0,127452,4.0,4.0,3769
+downsampled_x4_pu_edgeformer,line_b,pu_edgeformer,exact4n_e1,3769,78596,109133.6,119532.0,118706.809,125868.0,127452,4.0,4.0,3769
+downsampled_x4_pu_net,line_b,pu_net,exact4n_e1,3769,78596,109133.6,119532.0,118706.809,125868.0,127452,4.0,4.0,3769
+tulip_original_native,line_a_extended,tulip,native_extended,3769,29795,45439.8,49813.0,49239.658,51748.6,52500,0.414905,0.414906,0
+tulip_downsampled_native,line_b_extended,tulip,native_extended,3769,26366,40427.8,45287.0,44739.926,47699.0,48996,1.510452,1.507355,0

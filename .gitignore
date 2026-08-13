@@ -1,0 +1,33 @@
+# Point clouds and detector data — never commit these
+*.bin
+*.pcd
+*.ply
+*.npy
+*.npz
+*.pth
+*.ckpt
+*.h5
+
+# KITTI / dataset trees
+data/
+KITTI/
+velodyne*/
+
+# Detector run outputs
+output/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv*/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+workspace,line,patch_config,variant,bbox_ap_r40_mod,bev_ap_r40_mod,3d_ap_r40_easy,3d_ap_r40_mod,3d_ap_r40_hard
+pointrcnn_split_region_surface256_v1_20260804,line_a,surface-c32 r=2m,original_baseline,87.617707,83.692390,79.650435,71.629670,69.377482
+pointrcnn_split_region_surface256_v1_20260804,line_a,surface-c32 r=2m,surface_c32_pdans,79.738217,74.004495,77.449428,63.127740,60.927118
+pointrcnn_split_region_surface256_v1_20260804,line_a,surface-c32 r=2m,surface_c32_pu_gcn,70.007833,66.169460,73.726305,54.470183,50.714215
+pointrcnn_split_region_surface256_v1_20260804,line_a,surface-c32 r=2m,surface_c32_pu_edgeformer,65.217255,59.659117,71.373403,50.376278,48.323678
+pointrcnn_split_region_surface256_v1_20260804,line_a,surface-c32 r=2m,surface_c32_pu_net_fixed,25.045820,22.416780,29.074350,17.135203,13.609270
+pointrcnn_split_region_lineb_c2048_r4_pilot256_v1,line_b,c2048 r=4m (repaired),original_baseline,76.431190,72.748595,84.533752,64.041630,57.798447
+pointrcnn_split_region_lineb_c2048_r4_pilot256_v1,line_b,c2048 r=4m (repaired),c2048_pdans,53.071412,48.463565,53.952728,36.616215,32.647245
+pointrcnn_split_region_lineb_c2048_r4_pilot256_v1,line_b,c2048 r=4m (repaired),c2048_pu_gcn,33.992667,33.070433,40.091820,24.961900,20.936547
+pointrcnn_split_region_lineb_c2048_r4_pilot256_v1,line_b,c2048 r=4m (repaired),c2048_pu_edgeformer,30.194997,25.351900,31.704308,21.240915,17.700590
+pointrcnn_split_region_lineb_c2048_r4_pilot256_v1,line_b,c2048 r=4m (repaired),c2048_pu_net_fixed,5.997657,4.195560,3.830965,2.397063,1.875873
+pointrcnn_split_region_lineb_c2048_e1_pilot256_v1,line_b,c2048 r=4m E1,original_baseline,78.082470,74.887137,84.060235,64.036210,59.000332
+pointrcnn_split_region_lineb_c2048_e1_pilot256_v1,line_b,c2048 r=4m E1,e1_pdans,59.004192,54.663743,62.493660,44.048722,40.862592
+pointrcnn_split_region_lineb_c2048_e1_pilot256_v1,line_b,c2048 r=4m E1,e1_pu_gcn,42.279983,38.972467,50.547000,32.836425,28.575540
+pointrcnn_split_region_lineb_c2048_e1_pilot256_v1,line_b,c2048 r=4m E1,e1_pu_edgeformer,38.012890,36.760048,43.721840,28.258457,24.090058
+pointrcnn_split_region_lineb_c2048_e1_pilot256_v1,line_b,c2048 r=4m E1,e1_pu_net_fixed,25.899455,20.793885,14.549513,10.579277,8.268565
+pointrcnn_split_region_lineb_c2048_consensus_pilot256_v1,line_b,c2048 r=4m consensus-selected,original_baseline,76.401212,72.880225,82.662472,63.419722,57.054460
+pointrcnn_split_region_lineb_c2048_consensus_pilot256_v1,line_b,c2048 r=4m consensus-selected,cons_pdans,50.738068,46.294002,55.873972,39.252428,33.918705
+pointrcnn_split_region_lineb_c2048_consensus_pilot256_v1,line_b,c2048 r=4m consensus-selected,cons_pu_gcn,42.175535,40.786273,49.466170,33.164818,27.583077
+pointrcnn_split_region_lineb_c2048_consensus_pilot256_v1,line_b,c2048 r=4m consensus-selected,cons_pu_edgeformer,35.001635,29.799000,35.335262,22.437610,18.560973
+pointrcnn_split_region_lineb_c2048_consensus_pilot256_v1,line_b,c2048 r=4m consensus-selected,cons_pu_net_fixed,29.880365,27.971928,22.906652,18.879198,15.469282

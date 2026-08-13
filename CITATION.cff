@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: >-
+  Investigating the Impact of Point Cloud Upsampling on 3D Object
+  Detection Performance
+message: >-
+  If you use this protocol, the result tables, or the
+  measurement-noise analysis, please cite this repository.
+type: software
+authors:
+  - given-names: Jiahui
+    family-names: Shen
+    alias: JiahuiShen1998
+repository-code: >-
+  https://github.com/JiahuiShen1998/Investigating-the-Impact-of-Point-Cloud-Upsampling-on-3D-Object-Detection-Performance
+abstract: >-
+  An empirical study of whether learned point-cloud upsampling, used as a
+  pre-processing step in front of a frozen 3D object detector, improves
+  detection performance on KITTI. Under an exact-4N protocol that holds the
+  output point count constant, preserves every observed measurement, and
+  freezes the detector, four upsamplers (PDANS, PU-GCN, PU-EdgeFormer,
+  PU-Net) are evaluated on two detectors (PointRCNN, CenterPoint) across
+  3769 validation frames. None improves either detector; the best method
+  costs 15.03 AP on PointRCNN Car Moderate 3D. The failure is shown not to
+  be caused by the detectors' input budgets or by degenerate patch
+  extraction. The study also reports a measurement-noise floor for this
+  setting: a 16-seed probe varying only the evaluator's point-sampling
+  realization yields a paired-delta standard deviation of 1.77 AP
+  (95% minimum detectable effect 3.47 AP), which invalidates most
+  small reported gains in this problem, including one of the study's own.
+keywords:
+  - point cloud upsampling
+  - 3D object detection
+  - KITTI
+  - PointRCNN
+  - CenterPoint
+  - LiDAR
+  - negative results
+  - measurement noise
+  - reproducibility
+license: MIT

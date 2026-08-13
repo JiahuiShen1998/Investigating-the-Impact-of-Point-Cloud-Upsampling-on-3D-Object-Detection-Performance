@@ -1,0 +1,17 @@
+track,variant,line,method,status,car_3d_ap_r40_easy,car_3d_ap_r40_moderate,car_3d_ap_r40_hard,pedestrian_3d_ap_r40_easy,pedestrian_3d_ap_r40_moderate,pedestrian_3d_ap_r40_hard,cyclist_3d_ap_r40_easy,cyclist_3d_ap_r40_moderate,cyclist_3d_ap_r40_hard
+reconstructed_e1,original_x4_pdans,line_a,pdans,PASS,82.3971,64.382,60.7558,49.781,45.2811,41.7789,71.0767,45.8953,43.1884
+reconstructed_e1,original_x4_pu_gcn,line_a,pu_gcn,PASS,79.2767,58.8955,55.8433,46.941,44.147,40.5713,70.7195,44.3082,41.8581
+reconstructed_e1,original_x4_pu_edgeformer,line_a,pu_edgeformer,PASS,66.2818,45.7342,42.5014,41.9623,36.8205,33.6485,55.6226,35.2235,33.5295
+reconstructed_e1,original_x4_pu_net,line_a,pu_net,PASS,16.0524,10.7512,10.0669,22.1946,19.493,17.0939,20.8415,13.1928,12.8901
+reconstructed_e1,downsampled_x4_pdans,line_b,pdans,PASS,69.6323,46.7512,42.5913,31.4231,28.179,24.752,28.1268,15.5186,14.895
+reconstructed_e1,downsampled_x4_pu_gcn,line_b,pu_gcn,PASS,60.4242,39.0714,34.9701,27.7445,24.9302,21.5782,30.9741,16.8458,16.1926
+reconstructed_e1,downsampled_x4_pu_edgeformer,line_b,pu_edgeformer,PASS,39.3797,24.7476,21.6641,17.4034,15.5896,13.6341,13.4867,7.0374,6.9251
+reconstructed_e1,downsampled_x4_pu_net,line_b,pu_net,PASS,17.5338,11.7178,10.4361,14.0456,11.9174,10.5538,8.7358,5.0172,4.723
+observed_first,original_x4_pdans,line_a,pdans,PASS,82.4439,64.4656,60.8103,49.5919,45.2507,41.6827,71.0628,46.1027,43.4764
+observed_first,original_x4_pu_gcn,line_a,pu_gcn,PASS,80.0126,59.9318,56.5747,47.518,44.504,40.8343,70.7123,45.5967,42.9648
+observed_first,original_x4_pu_edgeformer,line_a,pu_edgeformer,PASS,68.0356,47.2476,44.1659,42.1497,37.0845,33.855,54.8311,35.8218,34.1064
+observed_first,original_x4_pu_net,line_a,pu_net,PASS,22.8052,14.9875,14.1885,24.4785,21.6867,19.3885,37.058,24.3956,23.4532
+observed_first,downsampled_x4_pdans,line_b,pdans,PASS,69.6247,46.7514,42.59,31.4673,28.2012,24.7556,28.1177,15.5185,14.8952
+observed_first,downsampled_x4_pu_gcn,line_b,pu_gcn,PASS,60.4221,39.0704,34.9674,27.7424,24.9613,21.5883,30.9779,16.8458,16.1926
+observed_first,downsampled_x4_pu_edgeformer,line_b,pu_edgeformer,PASS,39.3792,24.7478,21.6655,17.3951,15.5959,13.6459,13.4868,7.0373,6.9251
+observed_first,downsampled_x4_pu_net,line_b,pu_net,PASS,17.5338,11.7178,10.4361,14.0463,11.9156,10.5333,8.7352,5.0172,4.7487
