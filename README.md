@@ -3,9 +3,15 @@
 Experimental code, result tables, figures and analysis for a study of whether **learned point-cloud
 upsampling, used as a pre-processing step in front of a frozen 3D detector, improves detection on KITTI.**
 
-**Dataset:** KITTI 3D Object Detection, `val` split (3769 frames) · **Detectors:** PointRCNN and CenterPoint,
-both frozen (no retraining, no fine-tuning) · **Upsamplers:** PDANS, PU-GCN, PU-EdgeFormer, PU-Net, TULIP ·
-**Metric:** offline KITTI AP_R40 (BBox / BEV / 3D × Easy / Moderate / Hard), Car IoU 0.7, Pedestrian & Cyclist IoU 0.5.
+**Main axis** — **Dataset:** KITTI 3D Object Detection, `val` split (3769 frames) · **Detectors:** PointRCNN
+and CenterPoint, both **frozen** (no retraining, no fine-tuning) · **Upsamplers:** PDANS, PU-GCN,
+PU-EdgeFormer, PU-Net, TULIP · **Metric:** offline KITTI AP_R40 (BBox / BEV / 3D × Easy / Moderate / Hard),
+Car IoU 0.7, Pedestrian & Cyclist IoU 0.5.
+
+**Control axis** — ModelNet40 shape classification with PointNet++ **retrained from scratch at every point
+count**, so the downstream network *does* adapt to the upsampled distribution. Six methods × two lines.
+This exists to test whether the main axis's negative result is an artifact of freezing the detector.
+It is not: see [§7](#7-the-second-axis--modelnet40-with-the-classifier-retrained).
 
 ---
 
@@ -23,7 +29,7 @@ both frozen (no retraining, no fine-tuning) · **Upsamplers:** PDANS, PU-GCN, PU
 in the entire matrix are the bottom six — CenterPoint Line B Pedestrian and Cyclist, measured against the
 weakest baseline in the study.*
 
-Two secondary results matter as much as the primary one:
+Three secondary results matter as much as the primary one, because each closes an obvious escape route:
 
 1. **The failure is not a point-budget artifact.** Relaxing PointRCNN's 16384-point budget to 32768 recovers
    only +2.84 … +10.55 AP on Line A and **nothing** on Line B (−1.30 … −0.04). CenterPoint's Line B never hits
@@ -32,6 +38,9 @@ Two secondary results matter as much as the primary one:
    evaluator's point-sampling realization* — same inputs, same weights, same splits — gives a paired-delta
    standard deviation of **1.77 AP** (MDE₉₅ = **3.47 AP**). A previously reported `+1.22 AP` gain turned out to
    be the maximum of 16 draws; the true effect is **−0.44 ± 1.77**. See [docs/measurement-noise.md](docs/measurement-noise.md).
+3. **Retraining the downstream network does not rescue it either.** On the ModelNet40 control axis, where
+   PointNet++ *is* retrained at every point count, the densification line is still uniformly negative
+   (5 of 5 methods below baseline). See [docs/modelnet40.md](docs/modelnet40.md).
 
 **What this study does *not* claim:** it rejects *the tested post-hoc, full-cloud upsampling pipelines*, not
 the idea that upsampling can ever help detection. Scope boundaries are stated explicitly in
@@ -68,6 +77,7 @@ Line B has a measurable target and a proven headroom, so its failure is a genuin
 │   ├── mechanism.md             why upsampling hurts: four measured mechanisms
 │   ├── measurement-noise.md     σ, MDE, the 16-seed probe, subset-size power curve
 │   ├── detector-aware.md        V1–V5 selectors and the forward-only constraint
+│   ├── modelnet40.md            the second axis: what happens when you DO retrain
 │   ├── scope-and-limitations.md what is and is not established
 │   ├── related-work.md          references + triage of "detection-oriented" upsamplers
 │   └── reproduce.md             how to re-run each stage
@@ -81,6 +91,11 @@ Line B has a measurable target and a proven headroom, so its failure is a genuin
 │   └── tulip/                   range-image super-resolution baseline
 ├── figures/                 Analysis figures and qualitative frame comparisons
 ├── reports/                 Full slide decks (PDF, EN + CN)
+├── modelnet40/              Second axis: ModelNet40 x PointNet++, classifier RETRAINED
+│   ├── reports/                 geometry-vs-Original and classification summaries
+│   ├── figures/                 accuracy, geometry-vs-accuracy, interactive viewers
+│   ├── presentations/           decks + the revision notes defining the geometry protocol
+│   ├── configs/  scripts/  jobs/
 └── code/                    Pipeline source
     ├── protocol/                exact-4N construction and verification
     ├── prepare/                 method adapters + detector input builders
@@ -224,6 +239,46 @@ CenterPoint, standard config, full 3769 frames, 3D Moderate: Line A Car **31.77*
 > The PointRCNN TULIP runs required a non-standard config (`RPN.NUM_POINTS=4096`,
 > `TEST.RPN_DISTANCE_BASED_PROPOSE=False`) to avoid crashing, and therefore **have no same-config paired
 > baseline**. Their numbers must not be differenced against 82.26.
+
+### 7. The second axis — ModelNet40, with the classifier retrained
+
+The most natural objection to everything above is *"of course it didn't help — you never let the network
+adapt."* This axis removes that objection. On ModelNet40, **PointNet++ is retrained from scratch at every
+point count**, so it trains on the upsampled distribution. Task is shape classification; 6 methods × 2 lines;
+2468 test samples. Full analysis: [docs/modelnet40.md](docs/modelnet40.md)
+
+Overall accuracy, `Final` (epoch-200) column — the clean one, see caveat below:
+
+| Line A (baseline = Original 1024) | | Line B (baseline = Downsampled 256) | |
+|---|---:|---|---:|
+| **Original baseline** | **91.31%** | **Downsampled ×4 baseline** | **90.46%** |
+| PU-GCN 4096 | 91.00% (−0.32) | **PU-Net 1024** | **90.65% (+0.19)** |
+| PDANS 4096 | 90.87% (−0.44) | PU-GCN 1024 | 89.63% (−0.83) |
+| EAR 4096 | 90.85% (−0.46) | PDANS 1024 | 89.46% (−1.00) |
+| PU-Net 4096 | 90.55% (−0.76) | PU-EdgeFormer 1024 | 88.58% (−1.89) |
+| PU-EdgeFormer 4096 | 90.13% (−1.18) | EAR 1024 | 88.02% (−2.44) |
+
+**Line A stays uniformly negative even with retraining** — all five methods below baseline on both the
+`Best` and `Final` columns. On Line B, PU-Net is the **only** method in this entire study to beat its own
+baseline against a retrained downstream network: +0.42 pp on `Best`, +0.19 pp on `Final`, against 1.10 pp
+of available headroom. It recovers at most 38% of what downsampling destroyed and remains 0.68 pp below the
+original cloud.
+
+Two things this adds beyond the KITTI tables:
+
+- **Geometry and task performance are decoupled on Line A and coupled on Line B**, and they couple through
+  *coverage*, not mean error. PU-EdgeFormer has by far the best Hausdorff distance on Line A (0.0457) and
+  finishes last in accuracy; PU-GCN has the most uniform distribution (NUC 0.523 vs the Original's own 1.081)
+  and still loses. On Line B, PU-Net nearly halves Hausdorff distance (0.199 → 0.108) and normalizes NUC
+  (2.09 → 1.08) — and it is the one classification winner. This is the same shape of finding as the KITTI
+  scatter above, reached from a different direction.
+- **It corroborates the PU-Net wrapper diagnosis.** PU-Net is the worst method on KITTI and the best on
+  ModelNet40 Line B. Different adapters; the KITTI one is missing a normalization step.
+
+> ⚠️ **ModelNet40's PointNet++ setup has no validation split** — the "best" checkpoint is chosen when *test*
+> accuracy improves, so `Best OA` is selected on the evaluation set. `Final OA` is quoted above for that
+> reason. Also: these are single training runs with no variance estimate, so **+0.19 pp is not an
+> established effect.**
 
 ---
 

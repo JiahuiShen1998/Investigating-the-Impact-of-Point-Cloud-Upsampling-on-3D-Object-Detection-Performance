@@ -45,8 +45,10 @@ remain open:
 - **Joint or end-to-end training** of the upsampler with the detector. Gradients flowing from a detection
   loss during *training* do not violate the forward-only rule, since inference is still a single pass. Most
   published positive results on KITTI are of this kind — see [related-work.md](related-work.md).
-- **Retraining or fine-tuning the detector on upsampled distributions.** The whole study holds the detector
-  frozen by design; a detector trained on the upsampled distribution is a different experiment.
+- **Retraining or fine-tuning the *detector* on upsampled distributions.** The KITTI line holds the detector
+  frozen by design. Note this loophole is *partly* closed from the other side: on ModelNet40, PointNet++ **is**
+  retrained at every point count and the result is still negative on Line A ([modelnet40.md](modelnet40.md)).
+  That is a different task and model, so it constrains the explanation without settling the KITTI case.
 - **Non-uniform, sparse, geometrically constrained insertion.** The best evidence in this project points here
   — the dose–response curve is least bad at the smallest doses, and the voxel-anchoring constraint
   demonstrably prevents a specific harm. A standalone, forward-legal implementation of "insert few points,
@@ -116,8 +118,12 @@ Only the CenterPoint TULIP numbers are comparable.
 further "detection-oriented" methods were triaged and rejected as unavailable or structurally different —
 see [related-work.md](related-work.md).
 
-**A related ModelNet40 × PointNet++ branch exists but has no reportable results.** It reached smoke-test
-stage only.
+**A second axis — ModelNet40 × PointNet++ with the classifier retrained — is included and is complete**
+(6 methods × 2 lines, 2468 test samples). It removes the "you never let the network adapt" objection and
+is still negative on Line A, with a single +0.42 pp win on Line B. It is a *different* task and reference
+(shape classification, synthetic surfaces), so it corroborates rather than replicates the KITTI result.
+Its own caveats — no validation split, single training runs, no variance estimate — are in
+[modelnet40.md](modelnet40.md).
 
 ---
 

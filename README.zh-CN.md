@@ -3,9 +3,12 @@
 本仓库是该课题的实验代码、结果表格、可视化与分析。英文主文档见 [README.md](README.md)，
 细节文档在 [`docs/`](docs/)（英文）。
 
-**数据**：KITTI 3D Object Detection，val 3769 帧 · **检测器**：PointRCNN 与 CenterPoint，
+**主轴** —— **数据**：KITTI 3D Object Detection，val 3769 帧 · **检测器**：PointRCNN 与 CenterPoint，
 **全程冻结**（不重训、不微调） · **上采样方法**：PDANS、PU-GCN、PU-EdgeFormer、PU-Net、TULIP ·
 **指标**：离线 KITTI AP_R40（BBox / BEV / 3D × Easy / Moderate / Hard），Car IoU 0.7，Ped·Cyc IoU 0.5。
+
+**对照轴** —— ModelNet40 形状分类，PointNet++ **在每个点数上从头重训**，即下游网络确实见过上采样后的分布。
+六方法 × 两条线。这一轴存在的目的就是检验"主轴的负结果是不是冻结检测器造成的假象"——**不是**，见下文。
 
 ---
 
@@ -24,6 +27,8 @@
 2. **这个问题里大部分小幅正结果是读不出来的**。一个 16-seed 探针——只改评测器的采样实现，输入、权重、
    划分全冻结——测出配对 delta 标准差 **1.77 AP**（MDE₉₅ = **3.47 AP**）。此前报告的 `+1.22 AP` 实际是
    16 次抽样里的**最大值**，真实效应量是 **−0.44 ± 1.77**。
+3. **重训下游网络也救不回来**。ModelNet40 对照轴上 PointNet++ 在每个点数上从头重训，增密线依然
+   **五个方法全部低于基线**。"你只是没重训检测器"这个最自然的反驳被独立堵住了。
 
 **本研究不主张**「上采样对检测原理上无用」，只否定**被测试的这套后处理式全量上采样管线**。
 边界见 [docs/scope-and-limitations.md](docs/scope-and-limitations.md)。
@@ -94,6 +99,35 @@ PU-GCN −16.31 / −2.74 / −20.82；PU-EdgeFormer −16.54 / −2.07 / −22.
 而且这是在**对方法有利**的条件下测的：region-split 里 baseline 每个真实点被随机复制 **6.98×**（填充 85.7%），
 方法只有 **1.75×**（42–44%）。方法占着便宜仍然输 27–62 AP，还会让整帧检测不到目标
 （空预测帧：PU-GCN 58、PU-EdgeFormer 59，baseline 只有 9）。
+
+### 对照轴：ModelNet40 重训 PointNet++
+
+整体准确率，`Final`（epoch-200）列——干净的那一列，原因见下：
+
+| Line A（基线 = Original 1024） | | Line B（基线 = Downsampled 256） | |
+|---|---:|---|---:|
+| **Original 基线** | **91.31%** | **Downsampled ×4 基线** | **90.46%** |
+| PU-GCN 4096 | 91.00%（−0.32） | **PU-Net 1024** | **90.65%（+0.19）** |
+| PDANS 4096 | 90.87%（−0.44） | PU-GCN 1024 | 89.63%（−0.83） |
+| EAR 4096 | 90.85%（−0.46） | PDANS 1024 | 89.46%（−1.00） |
+| PU-Net 4096 | 90.55%（−0.76） | PU-EdgeFormer 1024 | 88.58%（−1.89） |
+| PU-EdgeFormer 4096 | 90.13%（−1.18） | EAR 1024 | 88.02%（−2.44） |
+
+**Line A 即使重训也全线为负**（`Best` 和 `Final` 两列、五个方法全部低于基线）。Line B 上 PU-Net 是全项目
+**唯一**在重训下游网络的条件下超过自身基线的方法：`Best` +0.42pp、`Final` +0.19pp——而可用头部空间是
+1.10pp，也就是最多只补回下采样破坏的 38%，且仍比原始点云低 **0.68pp**。
+
+**几何与任务的关系在两条线上相反**：Line A 上完全脱钩——PU-EdgeFormer 的 HD 最好（0.0457，不到 PU-GCN 的
+一半）却分类垫底（−1.41pp）；PU-GCN 的 NUC 最均匀（0.523，甚至优于原始点云自身的 1.081）仍掉 0.32pp。
+Line B 上则耦合，而且是通过**覆盖度**耦合的：PU-Net 把 HD 几乎砍半（0.199→0.108）、NUC 拉回 1.084
+（≈原始水平），它就是那个唯一的分类赢家。这跟 KITTI 上"AP 跟着生成点体素精度走"是同一个结论的另一面。
+
+顺带印证了一件事：**PU-Net 在 KITTI 上最差、在 ModelNet40 Line B 上最好**——两条线用的是不同的适配器，
+KITTI 那个缺了归一化步骤。跨数据集的这个反转是该诊断的独立证据。
+
+> ⚠️ **ModelNet40 的 PointNet++ 设置没有 val split**，"best" checkpoint 是按 **test** 准确率提升来选的，
+> 所以 `Best OA` 是在评测集上选过的，上表因此引用 `Final OA`。另外这些都是**单次训练**、没有方差估计，
+> 所以 **+0.19pp 不构成已确立的效应**。详见 [docs/modelnet40.md](docs/modelnet40.md)。
 
 ### 剂量曲线
 
@@ -176,10 +210,11 @@ Line B 35.4%→76.5%；反向恢复只有 1.2–10.5%。**上采样不是在交�
 
 | 目录 | 内容 |
 |---|---|
-| [`docs/`](docs/) | 协议、完整结果、机制、噪声底、detector-aware、边界、相关工作、复现 |
+| [`docs/`](docs/) | 协议、完整结果、机制、噪声底、detector-aware、**ModelNet40 对照轴**、边界、相关工作、复现 |
 | [`results/`](results/) | 全部原始数字（CSV / JSON），文档里每张表的来源 |
 | [`figures/`](figures/) | 分析图与逐帧定性对比 |
 | [`reports/`](reports/) | 完整汇报 PDF（英文 + 中文） |
+| [`modelnet40/`](modelnet40/) | 对照轴全部产物：几何与分类汇总表、图、幻灯片、训练配置、HPC 作业脚本 |
 | [`code/`](code/) | 协议构造 / 输入准备 / 检测评测 / 分析 / 可视化 |
 
 引用与参考文献见 [README.md](README.md#references) 与 [docs/related-work.md](docs/related-work.md)。
